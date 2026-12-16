@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joshua N’Sapu | Game Design Portfolio</title>
+<meta name="description" content="Game design portfolio of Joshua N’Sapu, a game designer studying at Birmingham City University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#FFF6EE}
+html{scroll-behavior:smooth}
+a{color:#B83232}
+a:hover{color:#3B1519}
+a:focus-visible{outline:3px solid #3B1519;outline-offset:3px;border-radius:6px}
+.nav-link{color:#7D5256;text-decoration:none;transition:color .2s ease}
+.nav-link:hover{color:#B83232}
+.btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 24px -10px rgba(184,50,50,.55)}
+.btn-primary:hover{color:#3B1519}
+.btn-ghost:hover{background:#3B1519;color:#FFF6EE}
+.btn-dark:hover{color:#FFF6EE}
+.btn-outline-dark:hover{background:#3B1519;color:#FFF6EE}
+.lift{transition:transform .3s ease,box-shadow .3s ease}
+.lift:hover{transform:translateY(-8px);box-shadow:0 24px 44px -20px rgba(184,50,50,.45)}
+.chip{transition:transform .2s ease,background .2s ease}
+.chip:hover{transform:rotate(-3deg) scale(1.07);background:#FFE3D8}
+.photo{transition:transform .4s ease}
+.photo:hover{transform:rotate(-2.5deg) scale(1.03)}
+.skill-icon{transition:transform .3s ease}
+.skill:hover .skill-icon{transform:rotate(-12deg) scale(1.12)}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-30px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@keyframes flutter{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.78) skewY(5deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(59,21,25,.45)}70%{box-shadow:0 0 0 16px rgba(59,21,25,0)}100%{box-shadow:0 0 0 0 rgba(59,21,25,0)}}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.05s}
+.d2{animation-delay:.2s}
+.d3{animation-delay:.35s}
+.d4{animation-delay:.5s}
+@supports (animation-timeline: view()){
+.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}
+.sun-rays{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+.cloud-a{animation:drift 9s ease-in-out infinite alternate}
+.cloud-b{animation:drift 12s ease-in-out infinite alternate-reverse}
+.coin{transform-box:fill-box;transform-origin:center;animation:float 2.6s ease-in-out infinite}
+.hero-char{transform-box:fill-box;transform-origin:center bottom;animation:hop 2.4s ease-in-out infinite}
+.flag{transform-box:fill-box;transform-origin:left center;animation:flutter 1.6s ease-in-out infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee 36s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;flex:none}
+.mq-item{padding:0 28px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:22px;white-space:nowrap;color:#3B1519}
+.mq-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#FFF6EE}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation:none !important;transition:none !important}
+}
+img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div id="top" style="background: #FFF6EE; color: #5E3438; font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="padding: 16px 24px; border-bottom: 1px solid #FFD9CD">
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="#top" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #3B1519; text-decoration: none; padding: 10px 0">Joshua N’Sapu</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 15px; font-weight: 500">
+<a class="nav-link" href="#about" style="display: inline-block; padding: 12px 4px">About</a>
+<a class="nav-link" href="#games" style="display: inline-block; padding: 12px 4px">Games</a>
+<a class="nav-link" href="#prototype" style="display: inline-block; padding: 12px 4px">Prototype</a>
+<a class="nav-link" href="#tools" style="display: inline-block; padding: 12px 4px">Tools</a>
+<a class="nav-link" href="#skills" style="display: inline-block; padding: 12px 4px">Skills</a>
+<a class="nav-link" href="#interests" style="display: inline-block; padding: 12px 4px">Interests</a>
+<a class="btn btn-primary" href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #FF7F73; color: #3B1519; font-weight: 600; border-radius: 999px; text-decoration: none">Work with me today</a>
+</div>
+</nav>
+</header>
+
+<section style="padding: 72px 24px 56px; overflow: hidden">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 480px; min-width: 0">
+<p class="in d1" style="margin: 0 0 20px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Game Design Portfolio</p>
+<h1 class="in d2" style="margin: 0 0 20px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: clamp(44px, 8vw, 92px); line-height: 1.02; letter-spacing: -0.02em; color: #3B1519">Joshua N’Sapu</h1>
+<p class="in d3" style="margin: 0 0 36px; max-width: 520px; font-size: 21px; line-height: 1.5; color: #5E3438">Game Designer studying at Birmingham City University.</p>
+<div class="in d4" style="display: flex; flex-wrap: wrap; gap: 16px">
+<a class="btn btn-primary" href="#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #FF7F73; color: #3B1519; font-weight: 600; font-size: 17px; border-radius: 999px; text-decoration: none">Work with me today</a>
+<a class="btn btn-ghost" href="#games" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 2px solid #3B1519; color: #3B1519; font-weight: 600; font-size: 17px; border-radius: 999px; text-decoration: none">See my games</a>
+</div>
+</div>
+<div class="in d3" style="flex: 1 1 340px; max-width: 480px; min-width: 0">
+<svg viewBox="0 0 480 400" aria-hidden="true" style="width: 100%; height: auto; display: block">
+<rect x="0.75" y="0.75" width="478.5" height="398.5" rx="24" fill="#FFE3D8" stroke="#FFC9B8" stroke-width="1.5"></rect>
+<g class="sun-rays" stroke="#FFC857" stroke-width="5" stroke-linecap="round">
+<line x1="142" y1="70" x2="158" y2="70"></line>
+<line x1="128.5" y1="102.5" x2="139.8" y2="113.8"></line>
+<line x1="96" y1="116" x2="96" y2="132"></line>
+<line x1="63.5" y1="102.5" x2="52.2" y2="113.8"></line>
+<line x1="50" y1="70" x2="34" y2="70"></line>
+<line x1="63.5" y1="37.5" x2="52.2" y2="26.2"></line>
+<line x1="96" y1="24" x2="96" y2="8"></line>
+<line x1="128.5" y1="37.5" x2="139.8" y2="26.2"></line>
+</g>
+<circle cx="96" cy="70" r="34" fill="#FFC857"></circle>
+<g class="cloud-a">
+<rect x="230" y="62" width="90" height="26" rx="13" fill="#FFFFFF"></rect>
+<rect x="248" y="48" width="48" height="26" rx="13" fill="#FFFFFF"></rect>
+</g>
+<g class="cloud-b">
+<rect x="350" y="40" width="70" height="20" rx="10" fill="#FFFFFF"></rect>
+<rect x="366" y="30" width="34" height="20" rx="10" fill="#FFFFFF"></rect>
+</g>
+<rect x="24" y="324" width="226" height="52" fill="#F4A08C"></rect>
+<rect x="24" y="324" width="226" height="10" fill="#FF7F73"></rect>
+<rect x="310" y="324" width="146" height="52" fill="#F4A08C"></rect>
+<rect x="310" y="324" width="146" height="10" fill="#FF7F73"></rect>
+<rect x="56" y="250" width="112" height="16" rx="4" fill="#F4A08C"></rect>
+<rect x="196" y="196" width="104" height="16" rx="4" fill="#F4A08C"></rect>
+<rect x="338" y="146" width="112" height="16" rx="4" fill="#F4A08C"></rect>
+<path d="M 118 206 Q 160 130 214 174" fill="none" stroke="#B83232" stroke-width="2" stroke-dasharray="6 8" stroke-opacity="0.45"></path>
+<path d="M 290 170 Q 322 100 352 124" fill="none" stroke="#B83232" stroke-width="2" stroke-dasharray="6 8" stroke-opacity="0.45"></path>
+<g class="hero-char">
+<rect x="76" y="222" width="28" height="28" rx="6" fill="#B83232"></rect>
+<rect x="85" y="231" width="4" height="6" fill="#FFF6EE"></rect>
+<rect x="95" y="231" width="4" height="6" fill="#FFF6EE"></rect>
+</g>
+<g class="coin" style="animation-delay: 0s">
+<circle cx="136" cy="226" r="11" fill="#FFC857"></circle>
+<circle cx="136" cy="226" r="4.5" fill="none" stroke="#B8862B" stroke-opacity="0.7" stroke-width="2"></circle>
+</g>
+<g class="coin" style="animation-delay: 0.5s">
+<circle cx="248" cy="172" r="11" fill="#FFC857"></circle>
+<circle cx="248" cy="172" r="4.5" fill="none" stroke="#B8862B" stroke-opacity="0.7" stroke-width="2"></circle>
+</g>
+<g class="coin" style="animation-delay: 1s">
+<circle cx="380" cy="122" r="11" fill="#FFC857"></circle>
+<circle cx="380" cy="122" r="4.5" fill="none" stroke="#B8862B" stroke-opacity="0.7" stroke-width="2"></circle>
+</g>
+<g class="coin" style="animation-delay: 1.5s">
+<circle cx="280" cy="296" r="11" fill="#FFC857"></circle>
+<circle cx="280" cy="296" r="4.5" fill="none" stroke="#B8862B" stroke-opacity="0.7" stroke-width="2"></circle>
+</g>
+<rect x="416" y="102" width="4" height="44" fill="#3B1519"></rect>
+<polygon class="flag" points="420,102 446,112 420,122" fill="#FF7F73"></polygon>
+</svg>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: #FFF6EE; line-height: 0">
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display: block; width: 100%; height: 48px">
+<path d="M0 30 C 180 0 360 60 540 30 S 900 0 1080 30 S 1300 55 1440 25 L1440 60 L0 60 Z" fill="#FFEDE4"></path>
+</svg>
+</div>
+
+<section aria-label="At a glance" style="padding: 0 24px; background: #FFEDE4">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 28px 0 44px">
+<div class="reveal" style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; color: #B83232">4</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #7D5256">Games built</p>
+</div>
+<div class="reveal" style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; color: #B83232">2</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #7D5256">Engines: Unreal and Unity</p>
+</div>
+<div class="reveal" style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; color: #B83232">3 years</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #7D5256">At Birmingham City University</p>
+</div>
+<div class="reveal" style="flex: 1 1 200px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; color: #B83232">Year 2</p>
+<p style="margin: 4px 0 0; font-size: 15px; color: #7D5256">Currently studying</p>
+</div>
+</div>
+</section>
+
+<div role="region" aria-label="Skills ticker" style="background: #FF7F73; overflow: hidden; padding: 14px 0">
+<div class="marquee-track">
+<div class="mq-group">
+<span class="mq-item">Creative writing</span><span class="mq-dot" aria-hidden="true"></span>
+<span class="mq-item">French and English</span><span class="mq-dot" aria-hidden="true"></span>
+<span class="mq-item">Team worker</span><span class="mq-dot" aria-hidden="true"></span>
+<span class="mq-item">Passionate</span><span class="mq-dot" aria-hidden="true"></span>
+<span class="mq-item">Innovative</span><span class="mq-dot" aria-hidden="true"></span>
+<span class="mq-item">Game design</span><span class="mq-dot" aria-hidden="true"></span>
+</div>
+<div class="mq-group" aria-hidden="true">
+<span class="mq-item">Creative writing</span><span class="mq-dot"></span>
+<span class="mq-item">French and English</span><span class="mq-dot"></span>
+<span class="mq-item">Team worker</span><span class="mq-dot"></span>
+<span class="mq-item">Passionate</span><span class="mq-dot"></span>
+<span class="mq-item">Innovative</span><span class="mq-dot"></span>
+<span class="mq-item">Game design</span><span class="mq-dot"></span>
+</div>
+<div class="mq-group" aria-hidden="true">
+<span class="mq-item">Creative writing</span><span class="mq-dot"></span>
+<span class="mq-item">French and English</span><span class="mq-dot"></span>
+<span class="mq-item">Team worker</span><span class="mq-dot"></span>
+<span class="mq-item">Passionate</span><span class="mq-dot"></span>
+<span class="mq-item">Innovative</span><span class="mq-dot"></span>
+<span class="mq-item">Game design</span><span class="mq-dot"></span>
+</div>
+<div class="mq-group" aria-hidden="true">
+<span class="mq-item">Creative writing</span><span class="mq-dot"></span>
+<span class="mq-item">French and English</span><span class="mq-dot"></span>
+<span class="mq-item">Team worker</span><span class="mq-dot"></span>
+<span class="mq-item">Passionate</span><span class="mq-dot"></span>
+<span class="mq-item">Innovative</span><span class="mq-dot"></span>
+<span class="mq-item">Game design</span><span class="mq-dot"></span>
+</div>
+</div>
+</div>
+
+<section id="about" style="padding: 96px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div class="reveal" style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">01 / About</p>
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; color: #3B1519">Who am I?</h2>
+<div style="position: relative; max-width: 320px; margin-top: 32px">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #FFC857; border-radius: 20px; transform: translate(14px, 14px) rotate(3deg)"></div>
+<img class="photo" src="images/profile-photo.jpg" alt="Portrait of Joshua N’Sapu" style="position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; border: 3px solid #FFFFFF">
+</div>
+</div>
+<div class="reveal" style="flex: 2 1 480px; min-width: 0; font-size: 19px; line-height: 1.7; color: #5E3438">
+<p style="margin: 0 0 20px">I am a game designer studying at Birmingham City University. I started in foundation year and I am now in my second year.</p>
+<p style="margin: 0 0 20px">In that time I have created a 2D platformer, a 3D explorer game and a 3D platformer with collectibles.</p>
+<p style="margin: 0">I play a lot of story-driven games and platformers, and I watch a lot of sport, including football, basketball and American football.</p>
+</div>
+</div>
+</section>
+
+<section id="games" style="padding: 96px 24px; background: #FFEDE4">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="reveal">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">02 / Games</p>
+<h2 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; color: #3B1519">My games</h2>
+<p style="margin: 0 0 48px; max-width: 560px; color: #7D5256">Four projects and a final prototype from my time at Birmingham City University.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+
+<div class="reveal" style="flex: 1 1 460px; min-width: 0">
+<article class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; overflow: hidden">
+<img style="width: 100%; aspect-ratio: 16 / 9; display: block; min-width: 0; object-fit: cover" src="images/jumper-boy-1.png">
+<div style="padding: 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Level 01</p>
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.25; color: #3B1519">Jumper Boy</h3>
+<p style="margin: 0 0 20px; font-size: 16px; color: #7D5256">[Add a short pitch: what the player does, what you designed and what you learned.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">2D</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">Platformer</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">[ENGINE]</span>
+</div>
+</div><img src="images/jumper-boy-2.png" alt="Jumper Boy gameplay" style="width:100%;height:auto;display:block">
+</article>
+</div>
+
+<div class="reveal" style="flex: 1 1 460px; min-width: 0">
+<article class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; overflow: hidden">
+<img style="width: 100%; aspect-ratio: 16 / 9; display: block; min-width: 0; object-fit: cover" src="images/adventure-grove-1.png">
+<div style="padding: 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Level 02</p>
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.25; color: #3B1519">Adventure Grove</h3>
+<p style="margin: 0 0 20px; font-size: 16px; color: #7D5256">Collect all the golden Diamonds within the area, complete a set of challenges to get a Diamond and proceed to the next evel.&nbsp;</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">3D</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">Exploration</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">[ENGINE]</span>
+</div>
+</div><img src="images/adventure-grove-2.png" alt="Adventure Grove gameplay" style="width:100%;height:auto;display:block">
+</article>
+</div>
+
+<div class="reveal" style="flex: 1 1 460px; min-width: 0">
+<article class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; overflow: hidden">
+<img style="width: 100%; aspect-ratio: 16 / 9; display: block; min-width: 0; object-fit: cover" src="images/racer-parkour-1.png">
+<div style="padding: 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Project game 3</p>
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.25; color: #3B1519">Racer Parkour</h3>
+<p style="margin: 0 0 20px; font-size: 16px; color: #7D5256">Race around the track and end up at platforming track course where you would drive your car in an platformer.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">3D</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">Platformer</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">Collectibles</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">[ENGINE]</span>
+</div>
+</div><img src="images/racer-parkour-2.png" alt="Racer Parkour gameplay" style="width:100%;height:auto;display:block">
+</article>
+</div>
+
+<div class="reveal" style="flex: 1 1 460px; min-width: 0">
+<article class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; overflow: hidden; position: relative">
+<img style="width: 100%; aspect-ratio: 16 / 9; display: block; min-width: 0; object-fit: cover" src="images/silo-model-1.png">
+<div style="padding: 24px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">3D MOdel</p>
+<h3 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.25; color: #3B1519">Silo Model</h3>
+<p style="margin: 0 0 20px; font-size: 16px; color: #7D5256">A 3D model I made using maya and adobe Substance 3D Painter</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">[GENRE]</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFF6EE; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">[ENGINE]</span>
+</div>
+</div><div style="display:flex;flex-wrap:wrap;gap:16px;padding:0 24px 24px"><figure style="flex:1 1 240px;margin:0;min-width:0"><img src="images/silo-model-maya.png" alt="Silo model in Maya" style="width:100%;height:auto;display:block;border-radius:12px"><figcaption style="margin-top:8px;font-size:16px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:#3B1519">Maya Model</figcaption></figure><figure style="flex:1 1 240px;margin:0;min-width:0"><img src="images/silo-model-substance-painter.png" alt="Silo model in Substance 3D Painter" style="width:100%;height:auto;display:block;border-radius:12px"><figcaption style="margin-top:8px;font-size:16px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;color:#3B1519">Adobe Substance 3D Painter</figcaption></figure></div></article>
+</div>
+
+</div>
+
+<div class="reveal" style="margin-top: 24px">
+<div class="lift" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background: #FFFFFF; border: 2px solid #FF7F73; border-radius: 16px; padding: 32px">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Final prototype</p>
+<h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 30px; line-height: 1.2; color: #3B1519">Unreal Parkour</h3>
+<p style="margin: 0; font-size: 16px; color: #7D5256">View my final prototype here -&gt;</p>
+</div>
+<a class="btn btn-primary" href="#prototype" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #FF7F73; color: #3B1519; font-weight: 600; font-size: 17px; border-radius: 999px; text-decoration: none">View the prototype</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="prototype" style="padding: 96px 24px 80px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="reveal">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">03 / Final prototype</p>
+<h2 style="margin: 0 0 16px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: clamp(40px, 7vw, 72px); line-height: 1.05; letter-spacing: -0.02em; color: #3B1519">Unreal Parkour</h2>
+<p style="margin: 0 0 24px; max-width: 640px; font-size: 21px; line-height: 1.5; color: #5E3438">Challenging parkour course with 10 levels</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">Unreal</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">3D</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">Parkour</span>
+<span class="chip" style="display: inline-block; padding: 4px 12px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 13px; font-weight: 500; color: #5E3438">[PLATFORM]</span>
+</div>
+</div>
+<div class="reveal" style="margin-top: 48px">
+<video src="videos/unreal-parkour-video.mp4" aria-label="Unreal Parkour gameplay video" poster="images/unreal-parkour-poster.jpg" autoplay loop muted playsinline controls preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;background:#FFE3D8"></video>
+</div>
+</div>
+</section>
+
+<section aria-label="Project facts" style="padding: 0 24px; background: #FFEDE4">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 32px; padding: 40px 0">
+<div class="reveal" style="flex: 1 1 200px; min-width: 0">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Engine</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; color: #3B1519">Unreal</p>
+</div>
+<div class="reveal" style="flex: 1 1 200px; min-width: 0">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Project</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; color: #3B1519">Final prototype</p>
+</div>
+<div class="reveal" style="flex: 1 1 200px; min-width: 0">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">My role</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; color: #3B1519">Designer</p>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 24px 96px">
+<div style="max-width: 1120px; margin: 0 auto">
+
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 16px 64px; padding: 40px 0; border-top: 1px solid #FFD3C6">
+<div style="flex: 1 1 240px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #3B1519">Overview</h3>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; font-size: 19px; line-height: 1.7; color: #5E3438">
+<p style="margin: 0">Obstacle course where the players have to jump and complete 10 levels in the game.&nbsp;</p>
+</div>
+</div>
+
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 16px 64px; padding: 40px 0; border-top: 1px solid #FFD3C6">
+<div style="flex: 1 1 240px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #3B1519">Design goals</h3>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; font-size: 19px; line-height: 1.7; color: #5E3438">
+<p style="margin: 0">I wanted to create a challenge for players who are said to be good at platformers. I implemented moving platforms and larger jumps and increased sizes of levels.&nbsp;</p>
+</div>
+</div>
+
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 16px 64px; padding: 40px 0; border-top: 1px solid #FFD3C6; border-bottom: 1px solid #FFD3C6">
+<div style="flex: 1 1 240px; min-width: 0">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; color: #3B1519">What I learned</h3>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; font-size: 19px; line-height: 1.7; color: #5E3438">
+<p style="margin: 0">Checkpoints, moving platforms worked perfectly and i was very happy with it, what i learnt and will bring to my next project will be a success criteria and knocking out the</p>
+</div>
+</div>
+
+<div class="reveal" style="margin-top: 72px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Gallery</p>
+<h3 style="margin: 0 0 40px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1.1; letter-spacing: -0.01em; color: #3B1519">Screenshots</h3>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<img class="lift" alt="Unreal Parkour screenshot 1" style="aspect-ratio: 4 / 3; border-radius: 16px; display: block; width: 100%; min-width: 0; object-fit: cover" src="images/unreal-parkour-screenshot-1.png">
+</div>
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<img class="lift" alt="Unreal Parkour screenshot 2" style="aspect-ratio: 4 / 3; border-radius: 16px; display: block; width: 100%; min-width: 0; object-fit: cover" src="images/unreal-parkour-screenshot-2.png">
+</div>
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<img class="lift" alt="Unreal Parkour screenshot 3" style="aspect-ratio: 4 / 3; border-radius: 16px; display: block; width: 100%; min-width: 0; object-fit: cover" src="images/unreal-parkour-screenshot-3.png">
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="tools" style="padding: 96px 24px; background: #FFEDE4">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="reveal">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">04 / Tools</p>
+<h2 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; color: #3B1519">My experience</h2>
+<p style="margin: 0 0 48px; max-width: 560px; color: #7D5256">The engines and software I use to design, build and polish my games.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 48px">
+<div class="reveal" style="flex: 1 1 240px; min-width: 0">
+<div class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 24px">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Engines</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #3B1519">Unreal and Unity</p>
+</div>
+</div>
+<div class="reveal" style="flex: 1 1 240px; min-width: 0">
+<div class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 24px">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Programming</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #3B1519">C# in Microsoft Visual Studio</p>
+</div>
+</div>
+<div class="reveal" style="flex: 1 1 240px; min-width: 0">
+<div class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 24px">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Texturing</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #3B1519">Adobe Substance 3D Painter</p>
+</div>
+</div>
+<div class="reveal" style="flex: 1 1 240px; min-width: 0">
+<div class="lift" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 24px">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">3D models</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; color: #3B1519">Maya</p>
+</div>
+</div>
+</div>
+<ul class="reveal" style="list-style: none; margin: 0; padding: 0; max-width: 760px; display: flex; flex-direction: column; gap: 16px">
+<li style="display: flex; gap: 14px; align-items: baseline; color: #5E3438">
+<span aria-hidden="true" style="flex: none; width: 10px; height: 10px; background: #FF7F73; border-radius: 50%"></span>
+<span>Studied at Birmingham City University for 3 years, from foundation year to second year</span>
+</li>
+<li style="display: flex; gap: 14px; align-items: baseline; color: #5E3438">
+<span aria-hidden="true" style="flex: none; width: 10px; height: 10px; background: #FF7F73; border-radius: 50%"></span>
+<span>Game Designer on a 2D platformer, a 3D explorer game and a 3D platformer with collectibles</span>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="skills" style="padding: 96px 24px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="reveal">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">05 / Skills</p>
+<h2 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; color: #3B1519">My skills</h2>
+<p style="margin: 0 0 48px; max-width: 560px; color: #7D5256">What I bring to a team, beyond the software.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<div class="lift skill" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 28px">
+<div class="skill-icon" style="width: 52px; height: 52px; border-radius: 50%; background: #FF7F73; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3B1519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+</div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Craft</p>
+<h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #3B1519">Creative writer</h3>
+<p style="margin: 0; font-size: 16px; color: #7D5256">Stories, characters and worlds for the games I design.</p>
+</div>
+</div>
+
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<div class="lift skill" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 28px">
+<div class="skill-icon" style="width: 52px; height: 52px; border-radius: 50%; background: #FF7F73; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3B1519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Languages</p>
+<h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #3B1519">Fluent in French and English</h3>
+<p style="margin: 0; font-size: 16px; color: #7D5256">I can work and write in both languages.</p>
+</div>
+</div>
+
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<div class="lift skill" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 28px">
+<div class="skill-icon" style="width: 52px; height: 52px; border-radius: 50%; background: #FF7F73; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3B1519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+</div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Teamwork</p>
+<h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #3B1519">Great team worker</h3>
+<p style="margin: 0; font-size: 16px; color: #7D5256">I work well with others to bring ideas to life.</p>
+</div>
+</div>
+
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<div class="lift skill" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 28px">
+<div class="skill-icon" style="width: 52px; height: 52px; border-radius: 50%; background: #FF7F73; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3B1519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Drive</p>
+<h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #3B1519">Passionate</h3>
+<p style="margin: 0; font-size: 16px; color: #7D5256">I care about every game I design.</p>
+</div>
+</div>
+
+<div class="reveal" style="flex: 1 1 320px; min-width: 0">
+<div class="lift skill" style="height: 100%; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFD3C6; border-radius: 16px; padding: 28px">
+<div class="skill-icon" style="width: 52px; height: 52px; border-radius: 50%; background: #FF7F73; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#3B1519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5a6 6 0 1 0-9 0c.8.8 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg>
+</div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">Ideas</p>
+<h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: #3B1519">Innovative</h3>
+<p style="margin: 0; font-size: 16px; color: #7D5256">I look for fresh ideas and new ways to play.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="interests" style="padding: 96px 24px; background: #FFEDE4">
+<div style="max-width: 1120px; margin: 0 auto">
+<div class="reveal">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B83232">06 / Interests</p>
+<h2 style="margin: 0 0 48px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; color: #3B1519">What I play and watch</h2>
+</div>
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 300px; min-width: 0">
+<h3 style="margin: 0 0 16px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; color: #3B1519">I play</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span class="chip" style="display: inline-block; padding: 10px 20px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 16px; font-weight: 500; color: #3B1519">Story-driven games</span>
+<span class="chip" style="display: inline-block; padding: 10px 20px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 16px; font-weight: 500; color: #3B1519">Platformers</span>
+</div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h3 style="margin: 0 0 16px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; color: #3B1519">I watch</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span class="chip" style="display: inline-block; padding: 10px 20px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 16px; font-weight: 500; color: #3B1519">Football</span>
+<span class="chip" style="display: inline-block; padding: 10px 20px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 16px; font-weight: 500; color: #3B1519">Basketball</span>
+<span class="chip" style="display: inline-block; padding: 10px 20px; background: #FFFFFF; border: 1px solid #F0B8AC; border-radius: 999px; font-size: 16px; font-weight: 500; color: #3B1519">American football</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="padding: 0 24px 96px">
+<div class="reveal" style="max-width: 1120px; margin: 0 auto">
+<div style="position: relative; overflow: hidden; background: #FF7F73; color: #3B1519; border-radius: 28px; padding: 64px 40px">
+<svg viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; right: -44px; top: -44px; width: 220px; height: 220px">
+<g class="sun-rays" stroke="#FFF6EE" stroke-width="8" stroke-linecap="round" stroke-opacity="0.8">
+<line x1="148" y1="100" x2="176" y2="100"></line>
+<line x1="134.4" y1="134.4" x2="154.2" y2="154.2"></line>
+<line x1="100" y1="148" x2="100" y2="176"></line>
+<line x1="65.6" y1="134.4" x2="45.8" y2="154.2"></line>
+<line x1="52" y1="100" x2="24" y2="100"></line>
+<line x1="65.6" y1="65.6" x2="45.8" y2="45.8"></line>
+<line x1="100" y1="52" x2="100" y2="24"></line>
+<line x1="134.4" y1="65.6" x2="154.2" y2="45.8"></line>
+</g>
+<circle cx="100" cy="100" r="36" fill="#FFC857"></circle>
+</svg>
+<div style="position: relative">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3B1519">07 / Contact</p>
+<h2 style="margin: 0 0 16px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.02em; color: #3B1519">Work with me today</h2>
+<p style="margin: 0 0 32px; max-width: 520px; font-size: 20px; line-height: 1.5; color: #3B1519">Got a project, a game jam or a team that needs a game designer? Get in touch.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a class="btn btn-dark pulse" href="mailto:joshua.nsapu2005@gmail.com" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #3B1519; color: #FFF6EE; font-weight: 600; font-size: 17px; border-radius: 999px; text-decoration: none">joshua.nsapu2005@gmail.com</a>
+<a class="btn btn-outline-dark" href="https://www.tiktok.com/@jsapzz" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 2px solid #3B1519; color: #3B1519; font-weight: 600; font-size: 17px; border-radius: 999px; text-decoration: none">TikTok @jsapzz</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="padding: 32px 24px; background: #3B1519">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 15px; color: #FFE3D8">
+<span>© 2026 Joshua N’Sapu</span>
+<span>Game Designer · Birmingham City University</span>
+</div>
+</footer>
+
+</div>
+
+</body>
+</html>
